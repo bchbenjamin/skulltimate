@@ -1,0 +1,103 @@
+/* ============================================================
+ * MEMORIZE — M3 Switch Styles
+ * Spec: https://m3.material.io/components/switch/specs
+ * ============================================================ */
+
+.m3-switch-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.m3-switch-label {
+  font-size: var(--md-sys-typescale-body-large-size);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  user-select: none;
+}
+
+.m3-switch {
+  position: relative;
+  width: 52px;
+  height: 32px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.m3-switch__track {
+  display: block;
+  width: 52px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: 2px solid var(--md-sys-color-outline);
+  position: relative;
+  transition: background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.m3-switch__handle {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-outline);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: left var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized),
+              width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized),
+              height var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized),
+              background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.m3-switch__icon {
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+/* Hover */
+.m3-switch:hover .m3-switch__handle {
+  width: 20px;
+  height: 20px;
+  left: 4px;
+}
+
+/* Checked state */
+.m3-switch--checked .m3-switch__track {
+  background-color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.m3-switch--checked .m3-switch__handle {
+  left: 28px;
+  width: 24px;
+  height: 24px;
+  background-color: var(--md-sys-color-on-primary);
+}
+
+.m3-switch--checked .m3-switch__icon {
+  opacity: 1;
+  color: var(--md-sys-color-primary);
+}
+
+.m3-switch--checked:hover .m3-switch__handle {
+  width: 28px;
+  height: 28px;
+  left: 22px;
+}
+
+/* Disabled */
+.m3-switch--disabled {
+  opacity: 0.38;
+  cursor: default;
+  pointer-events: none;
+}

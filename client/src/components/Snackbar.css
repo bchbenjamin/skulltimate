@@ -1,0 +1,78 @@
+/* ============================================================
+ * MEMORIZE — M3 Snackbar Styles
+ * Spec: https://m3.material.io/components/snackbar/specs
+ * ============================================================ */
+
+.m3-snackbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 8px 4px 16px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  box-shadow: var(--md-sys-elevation-level3);
+  z-index: 200;
+  max-width: min(560px, calc(100vw - 32px));
+  opacity: 0;
+  transition: transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+              opacity var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-standard);
+}
+
+.m3-snackbar--visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.m3-snackbar__text {
+  flex: 1;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  padding: 10px 0;
+}
+
+.m3-snackbar__action {
+  border: none;
+  background: none;
+  color: var(--md-sys-color-inverse-primary);
+  font-family: var(--md-sys-typescale-font-family);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  white-space: nowrap;
+}
+
+.m3-snackbar__action:hover {
+  background-color: rgba(158, 202, 255, 0.08);
+}
+
+.m3-snackbar__dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  color: var(--md-sys-color-inverse-on-surface);
+  cursor: pointer;
+  border-radius: var(--md-sys-shape-corner-full);
+  flex-shrink: 0;
+}
+
+.m3-snackbar__dismiss:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 839px) {
+  .m3-snackbar {
+    bottom: 96px; /* Above navigation bar */
+  }
+}

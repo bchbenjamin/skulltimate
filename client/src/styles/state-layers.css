@@ -1,0 +1,130 @@
+/* ============================================================
+ * MEMORIZE — M3 State Layer System
+ * Spec: https://m3.material.io/foundations/interaction/states
+ *
+ * State layers are semi-transparent overlays that communicate
+ * the current interaction state of a component. They are applied
+ * via the ::before pseudo-element.
+ *
+ * Opacity values per M3 spec:
+ *   Hover:    0.08
+ *   Focus:    0.10 (originally 0.12, reduced for subtlety on blue)
+ *   Pressed:  0.10 (originally 0.16, toned down per M3 refinements)
+ *   Dragged:  0.16
+ *   Disabled: Component opacity 0.38, content opacity 0.38
+ * ============================================================ */
+
+/* === Base Interactive State Layer === */
+.m3-interactive {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.m3-interactive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  z-index: 1;
+}
+
+/* Hover */
+.m3-interactive:hover::before {
+  opacity: 0.08;
+}
+
+/* Focus-visible */
+.m3-interactive:focus-visible::before {
+  opacity: 0.10;
+}
+
+/* Active / Pressed */
+.m3-interactive:active::before {
+  opacity: 0.10;
+}
+
+/* Dragged */
+.m3-interactive.dragged::before {
+  opacity: 0.16;
+}
+
+/* Disabled */
+.m3-interactive:disabled,
+.m3-interactive[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.m3-interactive:disabled::before,
+.m3-interactive[aria-disabled="true"]::before {
+  display: none;
+}
+
+/* === Ripple Effect (CSS-only approximation) === */
+.m3-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.m3-ripple::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.m3-ripple:active::after {
+  transform: translate(-50%, -50%) scale(2.5);
+  opacity: 0.10;
+  transition: transform 0ms, opacity 0ms;
+  animation: m3-ripple-out var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-standard) forwards;
+}
+
+@keyframes m3-ripple-out {
+  to {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* === Focus Ring (for keyboard navigation) === */
+.m3-focus-ring:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* === State Layer Colour Variants === */
+.state-layer-primary::before {
+  background: var(--md-sys-color-primary);
+}
+
+.state-layer-on-primary::before {
+  background: var(--md-sys-color-on-primary);
+}
+
+.state-layer-secondary::before {
+  background: var(--md-sys-color-secondary);
+}
+
+.state-layer-on-surface::before {
+  background: var(--md-sys-color-on-surface);
+}
+
+.state-layer-error::before {
+  background: var(--md-sys-color-error);
+}

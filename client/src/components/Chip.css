@@ -1,0 +1,72 @@
+/* ============================================================
+ * MEMORIZE — M3 Chip Styles
+ * Spec: https://m3.material.io/components/chips/specs
+ * ============================================================ */
+
+.m3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-font-family);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.m3-chip:hover {
+  background-color: rgba(var(--md-sys-color-on-surface-variant), 0.08);
+}
+
+/* Selected */
+.m3-chip--selected {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: transparent;
+}
+
+.m3-chip__check,
+.m3-chip__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: -4px;
+}
+
+.m3-chip__label {
+  position: relative;
+  z-index: 2;
+}
+
+.m3-chip__remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  border-radius: var(--md-sys-shape-corner-full);
+  margin-right: -4px;
+  padding: 0;
+}
+
+.m3-chip__remove:hover {
+  background-color: var(--md-sys-color-surface-container-highest);
+}
+
+/* Disabled */
+.m3-chip:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}

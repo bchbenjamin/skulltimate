@@ -1,0 +1,155 @@
+/* ============================================================
+ * MEMORIZE — Onboarding Page Styles
+ * ============================================================ */
+
+.onboarding {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 24px;
+}
+
+.onboarding__hero,
+.onboarding__test,
+.onboarding__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Step indicator */
+.onboarding__steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.onboarding__step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-highest);
+  transition: background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+              width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized);
+}
+
+.onboarding__step-dot--active {
+  background-color: var(--md-sys-color-primary);
+  width: 24px;
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.onboarding__step-dot--done {
+  background-color: var(--md-sys-color-primary);
+}
+
+/* Hero */
+.onboarding__hero-icon {
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-primary-container);
+}
+
+/* Study phase */
+.onboarding__study {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.onboarding__study-card {
+  width: 100%;
+  padding: 24px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onboarding__study-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Wait phase */
+.onboarding__wait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 0;
+}
+
+.onboarding__wait-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Recall phase */
+.onboarding__recall {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.onboarding__recall-card {
+  width: 100%;
+  padding: 24px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onboarding__recall-timer {
+  padding: 8px;
+}
+
+.onboarding__recall-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Result */
+.onboarding__fingerprint {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.onboarding__fp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.onboarding__fp-card .display-small {
+  color: var(--md-sys-color-primary);
+}

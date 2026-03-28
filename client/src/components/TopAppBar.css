@@ -1,0 +1,66 @@
+/* ============================================================
+ * MEMORIZE — M3 Top App Bar Styles
+ * Spec: https://m3.material.io/components/top-app-bar/specs
+ * ============================================================ */
+
+.m3-top-app-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 0 4px;
+  background-color: var(--md-sys-color-surface);
+  transition: background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.m3-top-app-bar--scrolled {
+  background-color: var(--md-sys-color-surface-container);
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+.m3-top-app-bar__leading {
+  display: flex;
+  align-items: center;
+}
+
+.m3-top-app-bar__nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+}
+
+.m3-top-app-bar__title {
+  flex: 1;
+  font-family: var(--md-sys-typescale-font-family);
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  color: var(--md-sys-color-on-surface);
+  margin: 0;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m3-top-app-bar--center .m3-top-app-bar__title {
+  text-align: center;
+}
+
+.m3-top-app-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 4px;
+}

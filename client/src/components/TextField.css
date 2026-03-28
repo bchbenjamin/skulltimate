@@ -1,0 +1,126 @@
+/* ============================================================
+ * MEMORIZE — M3 TextField Styles
+ * Spec: https://m3.material.io/components/text-fields/specs
+ * Outlined variant with animated floating label.
+ * ============================================================ */
+
+.m3-textfield {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.m3-textfield__container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background-color: transparent;
+  cursor: text;
+  transition: border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.m3-textfield--focused .m3-textfield__container {
+  border-color: var(--md-sys-color-primary);
+  border-width: 2px;
+  padding: 0 15px; /* compensate for 2px border */
+}
+
+.m3-textfield--error .m3-textfield__container {
+  border-color: var(--md-sys-color-error);
+}
+
+.m3-textfield__input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+/* Floating Label */
+.m3-textfield__label {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  font-family: var(--md-sys-typescale-font-family);
+  font-size: var(--md-sys-typescale-body-large-size);
+  color: var(--md-sys-color-on-surface-variant);
+  pointer-events: none;
+  transition: all var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  transform-origin: left center;
+}
+
+.m3-textfield--focused .m3-textfield__label,
+.m3-textfield--has-value .m3-textfield__label {
+  top: 6px;
+  transform: translateY(0) scale(0.75);
+  color: var(--md-sys-color-primary);
+}
+
+.m3-textfield--error.m3-textfield--focused .m3-textfield__label,
+.m3-textfield--error.m3-textfield--has-value .m3-textfield__label {
+  color: var(--md-sys-color-error);
+}
+
+/* Input */
+.m3-textfield__input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--md-sys-typescale-font-family);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  color: var(--md-sys-color-on-surface);
+  padding: 0;
+  margin-top: 8px;
+}
+
+.m3-textfield__input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.6;
+}
+
+textarea.m3-textfield__input {
+  resize: vertical;
+  min-height: 48px;
+}
+
+/* Icons */
+.m3-textfield__leading-icon,
+.m3-textfield__trailing-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-sys-color-on-surface-variant);
+  flex-shrink: 0;
+}
+
+/* Helper text */
+.m3-textfield__helper {
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 0 16px;
+}
+
+.m3-textfield--error .m3-textfield__helper {
+  color: var(--md-sys-color-error);
+}
+
+/* Disabled */
+.m3-textfield--disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.m3-textfield--disabled .m3-textfield__container {
+  border-color: var(--md-sys-color-on-surface);
+}

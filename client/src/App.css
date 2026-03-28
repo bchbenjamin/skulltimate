@@ -1,0 +1,39 @@
+/* ============================================================
+ * MEMORIZE — App Layout Styles
+ * ============================================================ */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-background);
+}
+
+.app-content {
+  flex: 1;
+  padding: 16px;
+  padding-bottom: 96px; /* Space for mobile nav bar + FAB */
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (min-width: 840px) {
+  .app-layout {
+    padding-left: 80px; /* Space for navigation rail */
+  }
+  
+  .app-content {
+    padding: 24px 32px;
+    padding-bottom: 24px;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .app-content {
+    padding: 24px 48px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}

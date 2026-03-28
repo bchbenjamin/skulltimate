@@ -1,0 +1,107 @@
+/* ============================================================
+ * MEMORIZE — M3 Navigation Rail
+ * Spec: https://m3.material.io/components/navigation-rail/specs
+ * 80px wide, fixed left, tonal elevation via surface-container
+ * ============================================================ */
+
+.m3-nav-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  background-color: var(--md-sys-color-surface);
+  border-right: 1px solid var(--md-sys-color-surface-variant);
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.m3-nav-rail__header {
+  padding: 16px 0 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.m3-nav-rail__logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: var(--md-sys-shape-corner-large);
+  transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.m3-nav-rail__logo:hover {
+  background-color: var(--md-sys-color-primary-container);
+}
+
+.m3-nav-rail__items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.m3-nav-rail__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  width: 100%;
+  color: var(--md-sys-color-on-surface-variant);
+  transition: color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.m3-nav-rail__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-corner-full);
+  transition: background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+              width var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized);
+}
+
+.m3-nav-rail__item:hover .m3-nav-rail__indicator {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+/* Active state — Primary Container fill on indicator */
+.m3-nav-rail__item--active {
+  color: var(--md-sys-color-on-surface);
+}
+
+.m3-nav-rail__item--active .m3-nav-rail__indicator {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.m3-nav-rail__label {
+  font-family: var(--md-sys-typescale-font-family);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+}
+
+.m3-nav-rail__item--active .m3-nav-rail__label {
+  font-weight: 700;
+}
+
+/* Hide on mobile */
+@media (max-width: 839px) {
+  .m3-nav-rail {
+    display: none;
+  }
+}

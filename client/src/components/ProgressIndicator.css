@@ -1,0 +1,79 @@
+/* ============================================================
+ * MEMORIZE — M3 Progress Indicator Styles
+ * Spec: https://m3.material.io/components/progress-indicators/specs
+ * ============================================================ */
+
+/* === Linear Progress === */
+.m3-linear-progress {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.m3-linear-progress__track {
+  width: 100%;
+  height: 100%;
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-radius: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.m3-linear-progress__indicator {
+  height: 100%;
+  background-color: var(--md-sys-color-primary);
+  border-radius: inherit;
+  transition: width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.m3-linear-progress--indeterminate .m3-linear-progress__indicator {
+  width: 50% !important;
+  animation: linear-indeterminate 2s var(--md-sys-motion-easing-standard) infinite;
+}
+
+@keyframes linear-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* === Circular Progress === */
+.m3-circular-progress {
+  display: inline-flex;
+}
+
+.m3-circular-progress__svg {
+  transform: rotate(-90deg);
+}
+
+.m3-circular-progress__track {
+  fill: none;
+  stroke: var(--md-sys-color-surface-container-highest);
+}
+
+.m3-circular-progress__indicator {
+  fill: none;
+  stroke: var(--md-sys-color-primary);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized);
+}
+
+.m3-circular-progress--indeterminate {
+  animation: circular-rotate 2s linear infinite;
+}
+
+.m3-circular-progress--indeterminate .m3-circular-progress__indicator {
+  animation: circular-dash 1.5s var(--md-sys-motion-easing-standard) infinite;
+  stroke-dasharray: 80, 200;
+  stroke-dashoffset: 0;
+}
+
+@keyframes circular-rotate {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes circular-dash {
+  0% { stroke-dasharray: 1, 200; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 100, 200; stroke-dashoffset: -15; }
+  100% { stroke-dasharray: 100, 200; stroke-dashoffset: -125; }
+}
